@@ -1,26 +1,8 @@
 import os
-
-name = os.listdir("/input")[0]
-tokens = iter(open("/input/" + name).read().split())
-answers = []
-for _ in range(int(next(tokens))):
-    rows = int(next(tokens))
-    cols = int(next(tokens))
-    width = cols + 1
-    grid = "#" * width + "#".join(next(tokens) for _ in range(rows)) + "#" * width
-    frontier = {grid.index("S")}
-    visited = set(frontier)
-    end = grid.index("E")
-    distance = 0
-    while frontier and end not in frontier:
-        frontier = {
-            nxt
-            for cell in frontier
-            for nxt in (cell - 1, cell + 1, cell - width, cell + width)
-            if grid[nxt] != "#" and nxt not in visited
-        }
-        visited |= frontier
-        distance += 1
-    answers.append(str(distance if end in frontier else -1))
-os.makedirs("/output", exist_ok=True)
-open("/output/" + name[:-3] + ".out", "w").write("\n".join(answers) + "\n")
+q,=os.listdir('/input');t=open('/input/'+q).read().split()[1:]
+os.makedirs('/output',exist_ok=1);o=open('/output/'+q[:-2]+'out','w')
+while t:
+ r=int(t[0]);w=int(t[1])+1;g='#'*w+'#'.join(t[2:2+r])+'#'*w;t=t[2+r:];f=v={g.index('S')};e=g.index('E');d=0
+ while f and{e}-f:
+  f={y for x in f for k in(1,-1,w,-w)if g[y:=x+k]>'#'and{y}-v};v|=f;d+=1
+ o.write(f'{f and d or-1}\n')
